@@ -16,7 +16,9 @@ Bewerbungsformular · FAQ · Footer · Sticky-CTA mobil.
 - `bilder/`: Original-Logo und Fotos von maier-tribuenen.de (Originaldateien)
   plus zwei verkleinerte Webversionen (`hero.jpg`, `montage.jpg`)
 - `werbemittel/`: Meta-Creatives, Facebook-Profil- und Titelbild, Werbetexte,
-  Generator `build.mjs`
+  Generator `build.mjs` (im CI der Firma)
+- `werbemittel/fachkraefte-kompass/`: Benefit-Creatives und Werbetexte mit
+  Absender Fachkräfte Kompass (ohne Firmenname), Generator `build.mjs`
 - `.nojekyll`: GitHub Pages liefert die Dateien 1:1 aus
 
 ## Live (GitHub Pages)
@@ -248,9 +250,56 @@ Vektordatei des Logos einfach neu rendern.
 ### Werbetexte
 
 `werbemittel/werbetexte.txt`: 3 Varianten (Nutzen zuerst · Stelle direkt ·
-Problem → Lösung), jeweils Primärtext, Überschrift und Beschreibung, mit
-Lohn und Benefits aus dem Kundentelefonat. Jede
+Problem → Lösung), jeweils Primärtext, Überschrift und Beschreibung, mit den
+Benefits aus dem Kundentelefonat (ohne Lohnangabe). Jede
 Variante passt zu jedem Creative, kein Bildbezug im Text.
+
+## Werbemittel im Namen von Fachkräfte Kompass
+
+Zweites Creative-Set für Anzeigen mit **Absender Fachkräfte Kompass**
+(der-fachkraefte-kompass.com). Gestaltet wie die übrigen
+Fachkräfte-Kompass-Creatives: Nachtblau `#0F1B2D`, Blau `#2B59C3`, Hellblau
+`#7FA2F0`, Plus Jakarta Sans (`fonts/`, SIL OFL), Original-Wortmarke
+`logo-fachkraefte-kompass.svg` unverändert und einfarbig weiß, Bahn-Kreise,
+„Neuer Treffer · Raum Karlsruhe“, runder Störer, weiße Benefit-Karte.
+
+- **Kein Logo und kein Name des Arbeitgebers** in Bild und Text. Der Betrieb
+  wird nur umschrieben („Tribünenbau-Fachbetrieb aus Karlsruhe“).
+- **Kein Lohnbetrag.** Das Skript bricht ab, wenn in einem Motiv „€“, „Euro“,
+  „Stundenlohn“ oder „Maier“ steht.
+- **Benefit-orientiert:** Jedes Motiv stapelt mehrere Gründe zur Bewerbung:
+  Headline, Störer, Benefit-Karte und Haken-Fakten bzw. Liste. Alle Benefits
+  stammen aus dem Kundentelefonat bzw. von der Website.
+- Fotos: nur Website-Bilder aus `bilder/`. Bei `Foto-Seite-3b.jpg` ist das
+  Gemeindewappen durch Zoom und Ausschnitt nicht im Bild.
+
+```bash
+node werbemittel/fachkraefte-kompass/build.mjs           # alle 9 PNGs
+node werbemittel/fachkraefte-kompass/build.mjs --check   # + Safe-Zone-Vorschau in .check/
+```
+
+Das Skript verkleinert die Headline automatisch, bis nichts kollidiert. Bei
+9:16 bleiben oben 250 px und unten 330 px textfrei, die Headline endet über
+der Reels-Linie (y 1250).
+
+| Motiv | Headline · Störer · Benefit-Karte | Foto |
+|---|---|---|
+| 01 | „Jede Überstunde wird bezahlt.“ · Extra-Prämie vom Umsatz · Weihnachtsgeld | `Foto-Seite-3b.jpg` |
+| 02 | „Dein Hotel. Deine Wahl.“ · Überstunden alle bezahlt · Montagefahrzeug | `Foto-Seite-6b.jpg` |
+| 03 | „Das bekommst du:“ + 6 Benefits · Quereinstieg möglich · Über 40 Jahre Tribünenbau | `Foto-Seite-5.jpg` |
+
+Dateien in `werbemittel/fachkraefte-kompass/meta/`, je Motiv drei Formate:
+
+| Motiv | Post / Feed 4:5 (1080 × 1350) | Story / Reels 9:16 (1080 × 1920) | Querformat 1,91 : 1 (1920 × 1005) |
+|---|---|---|---|
+| 01 | `01-jede-ueberstunde-bezahlt_4x5_1080x1350.png` | `01-jede-ueberstunde-bezahlt_9x16_1080x1920.png` | `01-jede-ueberstunde-bezahlt_quer_1920x1005.png` |
+| 02 | `02-dein-hotel-deine-wahl_4x5_1080x1350.png` | `02-dein-hotel-deine-wahl_9x16_1080x1920.png` | `02-dein-hotel-deine-wahl_quer_1920x1005.png` |
+| 03 | `03-das-bekommst-du_4x5_1080x1350.png` | `03-das-bekommst-du_9x16_1080x1920.png` | `03-das-bekommst-du_quer_1920x1005.png` |
+
+Passende Werbetexte ohne Firmennamen und ohne Lohn:
+`werbemittel/fachkraefte-kompass/werbetexte.txt` (3 Varianten, gleiches
+Format wie oben). Die Texte in `werbemittel/werbetexte.txt` nennen den
+Firmennamen und gehören nur zum CI-Set.
 
 ## Noch zu prüfen
 
