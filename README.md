@@ -40,6 +40,21 @@ Konsolenfehler, Formular springt nicht, K.-o.-Abbruch sendet nichts.
 - Referenzen: Lanxess Arena Köln, Max-Schmeling-Halle Berlin,
   Lina-Radke-Halle Karlsruhe
 
+Ergänzt aus dem Telefonat mit dem Kunden (11.12.2026):
+
+- Schwerpunkt Wartung: mit dem Montagefahrzeug zur Halle, Tribüne ausfahren
+  und kontrollieren, meist eine Halle morgens und eine mittags; Prüfbericht
+  und Rapport; benötigte Ersatzteile notieren; vorhandene Teile direkt
+  reparieren, sonst weiter zum nächsten Objekt
+- Tourenplan ausgedruckt oder digital (auch neue Objekte); montags
+  pünktlicher Start; freitags kann es länger dauern
+- Hotel bei Bedarf, selbst gewählt, Budget wird gestellt
+- Vergütung: vertraulich, wird **nicht** veröffentlicht (nur im Telefonat);
+  Weihnachtsgeld; Prämie vom Gesamtumsatz; 8–10 Std. am Tag, Überstunden
+  (viele durch Fahrzeit) werden bezahlt
+- Voraussetzungen zusätzlich: sehr gutes Deutsch in Wort und Schrift,
+  Führerschein, Reisebereitschaft
+
 Unternehmensfakten von der Website: über 40 Jahre Erfahrung, mehr als 3.000
 Veranstaltungshallen mit Tribünen ausgestattet (Firmenlogo MMM, Vorgänger
 Max Maier).
@@ -64,15 +79,21 @@ hellem Grund.
 
 ## Vorfilterung (Screening)
 
-Vier Fragen, **eine pro Schritt**, danach die Kontaktdaten (5 Schritte).
+Fünf Pflichtfragen, **eine pro Schritt**, danach die Kontaktdaten (6 Schritte).
 Kein Lebenslauf-Upload, keine Dateianhänge.
 
 | # | Frage | Kategorie | Erfüllt bei |
 |---|---|---|---|
 | 1 | Dein handwerkliches Können | **Pflicht** | Ausbildung im Handwerk/Metall · Berufserfahrung ohne Ausbildung · handwerklich geschickt (privat) |
-| 2 | Bundesweit auf Montage – passt das? | **Pflicht** | „Ja, auch mehrere Tage am Stück“ |
+| 2 | Unterwegs mit Hotel – passt das? (8–10 Std. inkl. Fahrt) | **Pflicht** | „Passt – ich bin gern unterwegs“ |
 | 3 | Wie weit wohnst du von Karlsruhe entfernt? | **Pflicht** | bis 25 km · 25 bis 50 km |
-| 4 | Erfahrung mit Metall oder Wartung? | optional | beruflich · etwas |
+| 4 | Wie gut ist dein Deutsch? | **Pflicht** | „Sehr gut – in Wort und Schrift“ |
+| 5 | Hast du den Führerschein Klasse B? | **Pflicht** | „Ja, Klasse B oder höher“ |
+
+Die frühere optionale Frage (Kenntnisse Metall/Wartung) ist entfallen, damit
+es bei höchstens fünf Fragen bleibt. Sie steht weiter als „Ein Plus“ auf der
+Seite und wird im Telefonat geklärt. `var OPTIONAL` ist leer, die Mechanik
+bleibt für spätere optionale Fragen erhalten.
 
 - **Pflichtfrage nicht erfüllt**: Die Bewerbung endet sofort mit einem
   freundlichen Hinweis. Es werden keine anderen Stellen angeboten und
@@ -86,8 +107,11 @@ Die Pflichtfelder stehen in `var PFLICHT`, die optionalen in `var OPTIONAL`
 (Script am Seitenende).
 
 Bewusst **nicht** abgefragt: Alter, Herkunft, Gesundheit, Religion,
-Familienstand (AGG). Gefragt wird nur nach Berufspraxis, Reisebereitschaft,
-Entfernung zum Startpunkt Karlsruhe und Fachkenntnissen.
+Familienstand (AGG). Eine Altersgrenze wäre eine unmittelbare
+Benachteiligung wegen des Alters (§§ 1, 7, 11 AGG) und ist deshalb weder im
+Formular noch in der Anzeige enthalten. Stattdessen beschreibt die Seite die
+Anforderungen offen (lange Tage, viel unterwegs, Hotel). Deutsch wird über
+das Sprachniveau abgefragt, nicht über die Muttersprache.
 
 ## Mobile Laufruhe
 
@@ -99,7 +123,8 @@ Fortschritt und Weiter-Button stehen dadurch immer an derselben Stelle.
 
 Durchgeklickt im Browser (Chromium, Touch-Emulation, Antippen per
 Koordinate), von Frage 1 bis zur Bestätigung inkl. Eingabe der Kontaktdaten,
-dazu der Pfad „optional nicht erfüllt“ und zwei K.-o.-Pfade:
+dazu drei K.-o.-Pfade (Reisen, Deutsch, Führerschein); zuletzt getestet
+nach der Umstellung auf fünf Pflichtfragen (11.12.2026):
 
 | Viewport | scrollY über alle Schritte | Weiter-Button (oben) | Formular-Unterkante |
 |---|---|---|---|
@@ -107,7 +132,7 @@ dazu der Pfad „optional nicht erfüllt“ und zwei K.-o.-Pfade:
 | 375 × 667 | konstant | fix bei 534 px | 613 px |
 | 390 × 844 | konstant | fix bei 534 px | 613 px |
 | 414 × 896 | konstant | fix bei 534 px | 613 px |
-| 1280 × 800 | konstant | fix bei 565 px | 653 px |
+| 1280 × 800 | konstant | fix bei 564 px | 652 px |
 
 Vollständige Pfade: Bestätigung, genau 1 Übertragung. K.-o.-Pfade:
 Abschlusshinweis, 0 Übertragungen.
@@ -135,9 +160,10 @@ JSON. Jedes Feld kommt genau einmal vor, Vor- und Nachname getrennt, **kein**
   "email": "max.mustermann@beispiel.de",
   "stelle": "Monteur (m/w/d) für Tribünen und Bühnen",
   "qualifikation": "Abgeschlossene Ausbildung im Handwerk oder Metallbereich",
-  "reisebereitschaft": "Bereit für bundesweite Montage, auch mehrere Tage am Stück mit Übernachtung",
+  "reisebereitschaft": "Bereit für bundesweite Einsätze mit Übernachtung im Hotel und langen Arbeitstagen (8–10 Std. inkl. Fahrt)",
   "entfernung_karlsruhe": "Wohnort 25 bis 50 km von Karlsruhe entfernt",
-  "kenntnisse_metall_wartung": "Noch keine Kenntnisse in Metallverarbeitung, Wartung oder Instandhaltung (optionales Kriterium – nicht erfüllt)",
+  "deutsch": "Sehr gutes Deutsch in Wort und Schrift",
+  "fuehrerschein": "Führerschein Klasse B vorhanden",
   "datenschutz": "Ja (Einwilligung mit Absenden, Art. 6 Abs. 1 lit. a DSGVO)",
   "quelle": "Karriere-Landingpage Maier Tribünenbau",
   "seite": "https://…"
@@ -222,7 +248,8 @@ Vektordatei des Logos einfach neu rendern.
 ### Werbetexte
 
 `werbemittel/werbetexte.txt`: 3 Varianten (Nutzen zuerst · Stelle direkt ·
-Problem → Lösung), jeweils Primärtext, Überschrift und Beschreibung. Jede
+Problem → Lösung), jeweils Primärtext, Überschrift und Beschreibung, mit
+Lohn und Benefits aus dem Kundentelefonat. Jede
 Variante passt zu jedem Creative, kein Bildbezug im Text.
 
 ## Noch zu prüfen
@@ -230,14 +257,12 @@ Variante passt zu jedem Creative, kein Bildbezug im Text.
 - **Logo**: Die Website hat das Logo nur in 86 × 70 px. Für scharfe Creatives
   und das Facebook-Profilbild wird eine hochaufgelöste Datei oder
   Vektordatei (SVG/EPS/PDF) gebraucht.
-- **Arbeitsbedingungen**: Das PDF nennt weder Vollzeit/Teilzeit noch
-  Vergütung, Spesen oder Benefits. Die Seite verspricht deshalb nur, was
-  belegt ist. Angaben wie Montagezulage, Übernachtung auf Firmenkosten oder
-  Firmenfahrzeug würden die Conversion deutlich steigern, falls zutreffend.
-- **Annahmen aus dem PDF**: „mehrere Tage am Stück mit Übernachtung“ und
-  „unter der Woche“ leiten sich aus „bundesweiter Einsatz“ und „wöchentlich
-  gestartet“ ab. „Erfahrene Monteure an deiner Seite“ leitet sich aus der
-  geforderten Teamfähigkeit ab. Bitte mit dem Kunden abgleichen.
+- **Lohn**: bleibt privat (Kundenwunsch). Seite, Creatives und Werbetexte
+  nennen keinen Betrag; im FAQ steht „besprechen wir persönlich“.
+- **Noch offen beim Kunden**: Vollzeit/unbefristet, Führerschein B reicht
+  (oder BE/C1), allein oder zu zweit unterwegs, Wochenende frei, Startpunkt
+  montags (Firma oder von zu Hause), Privatnutzung Montagefahrzeug, Spesen
+  zusätzlich zum Hotelbudget.
 - **Einwilligungstext**: Er nennt neben dem Unternehmen auch „ihren
   Recruiting-Partner“ (Ländle Digital / Kompass). Die Formulierung bitte rechtlich prüfen lassen.
 - **Analytics**: `data-website-id="maier_tribuenenbau"` im Tracker anlegen.

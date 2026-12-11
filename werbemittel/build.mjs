@@ -83,8 +83,8 @@ const MOTIVE = [
     pos:  { '4x5': '100% 100% / 130% auto', '9x16': '55% 80% / 150% auto' },
     eyebrow: 'Bundesweit · Start ab Karlsruhe',
     head: 'Monteur (m/w/d)<br><span class="akzent">für Tribünen<br>&amp; Bühnen</span>',
-    sub:  'Teleskoptribünen montieren, warten und reparieren – in Sport- und Mehrzweckhallen in ganz Deutschland.',
-    chips: ['Quereinstieg möglich', 'Montageteam', 'Seit über 40 Jahren'],
+    sub:  'Teleskoptribünen in ganz Deutschland warten, reparieren und montieren – mit Montagefahrzeug und Hotel.',
+    chips: ['Überstunden bezahlt', 'Weihnachtsgeld', 'Umsatzprämie'],
     cta: 'In 60 Sekunden bewerben'
   },
   {
@@ -94,9 +94,9 @@ const MOTIVE = [
     eyebrow: 'Monteur (m/w/d) · Passt das zu dir?',
     head: 'Du packst an<br><span class="akzent">und bist gern unterwegs?</span>',
     liste: ['Handwerklich fit – mit oder ohne Ausbildung',
-            'Bundesweite Montage, auch mehrere Tage am Stück',
-            'Wohnort max. 50 km um Karlsruhe',
-            'Metall oder Wartung? Ein Plus, kein Muss'],
+            'Sehr gutes Deutsch in Wort und Schrift',
+            'Führerschein Klasse B',
+            'Gern unterwegs, Wohnort max. 50 km um Karlsruhe'],
     cta: 'Jetzt Eignung prüfen'
   },
   {
@@ -106,7 +106,7 @@ const MOTIVE = [
     eyebrow: 'Monteur (m/w/d) gesucht',
     head: 'Du baust Tribünen<br><span class="akzent">für Tausende Fans.</span>',
     sub:  'Über 3.000 Hallen hat das Team aus Karlsruhe schon ausgestattet – darunter die <span class="nb">Lanxess Arena Köln</span> und die <span class="nb">Max-Schmeling-Halle Berlin</span>.',
-    chips: ['Bundesweite Montage', 'Start ab Karlsruhe', 'Quereinstieg möglich'],
+    chips: ['Überstunden bezahlt', 'Hotel & Montagefahrzeug', 'Quereinstieg möglich'],
     cta: 'Jetzt bewerben'
   }
 ];
