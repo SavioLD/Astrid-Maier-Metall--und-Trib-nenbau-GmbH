@@ -15,7 +15,8 @@ Bewerbungsformular · FAQ · Footer · Sticky-CTA mobil.
 - `index.html`: die komplette Seite (self-contained, kein Build-Schritt)
 - `bilder/`: Original-Logo und Fotos von maier-tribuenen.de (Originaldateien)
   plus zwei verkleinerte Webversionen (`hero.jpg`, `montage.jpg`)
-- `werbemittel/`: Meta-Creatives, Facebook-Profil- und Titelbild (Schritt 2)
+- `werbemittel/`: Meta-Creatives, Facebook-Profil- und Titelbild, Werbetexte,
+  Generator `build.mjs`
 - `.nojekyll`: GitHub Pages liefert die Dateien 1:1 aus
 
 ## Live (GitHub Pages)
@@ -177,6 +178,51 @@ Alles von maier-tribuenen.de, Originaldateinamen beibehalten.
 | `hero.jpg` (aus `Foto-Seite-5.jpg`, verkleinert) | Hero |
 | `montage.jpg` (aus `Foto-Seite-3b.jpg`, verkleinert) | Mid-CTA |
 | `Foto-Seite-*.jpg`, `IMG_00*.jpg`, `Wartung.jpg`, `*-seats*.jpg` | Originale, Material für die Werbemittel |
+
+## Werbemittel (Meta Ads + Facebook-Seite)
+
+Im CI der Karriereseite: blau-grau (`#16212c` / `#2c6a9a` / `#9cbcd6`),
+Oswald + Lato (`werbemittel/fonts/`, SIL OFL), Original-Logo `logo-light.png`
+unverändert. Nur Fotos aus `bilder/` (Website). Alles kommt aus einem Skript:
+
+```bash
+node werbemittel/build.mjs           # alle PNGs
+node werbemittel/build.mjs --check   # + Safe-Zone-Vorschau in werbemittel/.check/
+```
+
+### Creatives: 3 Motive × 2 Formate
+
+Aufbau: Foto oben, darunter auf blau-grauer Fläche Stelle, Botschaft und die
+echten Voraussetzungen (filtert auf Qualität statt Masse), dazu der CTA.
+9:16: oben 270 px und unten 340 px ohne Text (Story-/Reels-Oberfläche).
+
+| Motiv | Ansatz | Foto | 4:5 (Feed, 1080 × 1350) | 9:16 (Stories/Reels, 1080 × 1920) |
+|---|---|---|---|---|
+| 01 | Stelle direkt: „Monteur (m/w/d) für Tribünen & Bühnen“ | `Foto-Seite-3b.jpg` (Ausschnitt ohne Gemeindewappen) | `werbemittel/meta/01-monteur-gesucht_4x5_1080x1350.png` | `werbemittel/meta/01-monteur-gesucht_9x16_1080x1920.png` |
+| 02 | Qualifizierer: „Du packst an und bist gern unterwegs?“ + Voraussetzungen | `Foto-Seite-6b.jpg` | `werbemittel/meta/02-passt-das-zu-dir_4x5_1080x1350.png` | `werbemittel/meta/02-passt-das-zu-dir_9x16_1080x1920.png` |
+| 03 | Nutzen/Stolz: „Du baust Tribünen für Tausende Fans.“ | `Foto-Seite-5.jpg` | `werbemittel/meta/03-tribuenen-fuer-tausende_4x5_1080x1350.png` | `werbemittel/meta/03-tribuenen-fuer-tausende_9x16_1080x1920.png` |
+
+Bewusst **nicht** verwendet: Fotos unter 1.000 px Breite (`Foto-Seite-1`,
+`-4a` bis `-4d`, `-11a`, `-11b`, `Wartung.jpg`: würden unscharf), technische
+Zeichnungen und Freisteller einzelner Sitze.
+
+### Facebook-Seite
+
+| Datei | Format | Aufbau |
+|---|---|---|
+| `werbemittel/facebook/profilbild_1080x1080.png` | 1080 × 1080 | Original-Logo (weiß) mittig auf Blau-Grau, sicher im runden Beschnitt |
+| `werbemittel/facebook/titelbild_1640x856.png` | 1640 × 856 | Logo, Claim „Tribünen für über 3.000 Hallen.“ und Hinweis „Wir suchen: Monteur (m/w/d)“ in der Sicherheitszone 1092 × 616, unten rechts frei für den Button |
+
+Fürs Profilbild wird das 86 × 70 px kleine Original proportional mit Lanczos
+hochgerechnet (nichts nachgezeichnet oder eingefärbt). In der normalen
+Profilbild-Größe ist das scharf, in der Vergrößerung leicht weich. Mit einer
+Vektordatei des Logos einfach neu rendern.
+
+### Werbetexte
+
+`werbemittel/werbetexte.txt`: 3 Varianten (Nutzen zuerst · Stelle direkt ·
+Problem → Lösung), jeweils Primärtext, Überschrift und Beschreibung. Jede
+Variante passt zu jedem Creative, kein Bildbezug im Text.
 
 ## Noch zu prüfen
 
