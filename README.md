@@ -23,8 +23,9 @@ Bewerbungsformular · FAQ · Footer · Sticky-CTA mobil.
 
 **https://saviold.github.io/Astrid-Maier-Metall--und-Trib-nenbau-GmbH/**
 
-Pages muss einmalig eingeschaltet werden: Repository → Settings → Pages →
-„Deploy from a branch“ → `main` / `/ (root)`.
+Pages deployt aus `main` / `/ (root)`. Live geprüft am 11.12.2026 (Mobil 390 px
+und Desktop 1366 px): HTTP 200, alle Bilder und Schriften laden, keine
+Konsolenfehler, Formular springt nicht, K.-o.-Abbruch sendet nichts.
 
 ## Inhalt der Stelle (Quelle: Stellenausschreibung „MONTEUR“, PDF)
 
