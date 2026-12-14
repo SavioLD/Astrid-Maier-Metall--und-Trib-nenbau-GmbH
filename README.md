@@ -301,6 +301,12 @@ Passende Werbetexte ohne Firmennamen und ohne Lohn:
 Format wie oben). Die Texte in `werbemittel/werbetexte.txt` nennen den
 Firmennamen und gehören nur zum CI-Set.
 
+Meta-Sofortformular (Lead Ad) zum Reinkopieren:
+`werbemittel/fachkraefte-kompass/meta-lead-formular.md`. Es enthält 6 Ja/Nein-Fragen, nur
+K.-o.-Kriterien (Reisebereitschaft mit Hotel, 8 bis 10 Stunden am Tag, Wohnort bis ca. 50 km
+um Karlsruhe, Führerschein B, sehr gutes Deutsch in Wort und Schrift, Handwerk). Dazu kommen
+die Kontaktfelder, der Datenschutzhinweis in Kurzfassung und die Danke-Seite.
+
 ## Noch zu prüfen
 
 - **Logo**: Die Website hat das Logo nur in 86 × 70 px. Für scharfe Creatives
